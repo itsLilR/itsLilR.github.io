@@ -6,4 +6,4 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build.
 - Headline figures: `data/stats.json`, written by the counting script
 - Review chart: `data/reviews.json`, read by hand from the review files in itsLilR/routines
 - The small breakdown text under each figure is in `index.html`; update it when the figures change
-- Publishing: every push to `main` runs `.github/workflows/deploy.yml`. Set Settings > Pages > Source to "GitHub Actions" once.
+- Publishing: GitHub Pages deploys every push to `main` by itself (Settings > Pages > Deploy from a branch).
