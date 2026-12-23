@@ -21,33 +21,38 @@ const place = () => trains.forEach((t, i) => {
 const run = t => { if (!still() && mapSeen) { clock += Math.min(.05, (t - prev) / 1000); place(); } prev = t; requestAnimationFrame(run); };
 place(); requestAnimationFrame(run);
 const mapObs = new IntersectionObserver(([e]) => { mapSeen = e.isIntersecting; }); mapObs.observe($('.map'));
-/* ---- One line runs down the page and changes lane in every section. The train follows your scrolling. ---- */
-const spine = $('#spine'), stops = $$('main section[id]'), colours = ['#e6261f', '#0a5cff', '#008a4e', '#111', '#111'];
-const rider = $('#rider'), car = $('#car'); let track = [], mainTop = 0, pose = '';
-const lane = i => (i % 2 ? .72 : .28) * spine.clientWidth;
+/* ---- The line on the left is a progress bar: the train goes from the top of the screen to the bottom while the page goes from start to end ---- */
+const spine = $('#spine'), rider = $('#rider'), car = $('#car'), fill = $('#fill'), sheet = $('#fill svg'), HEAD = 64;
+const stops = [$('.hero'), ...$$('main section[id]'), $('footer')], colours = ['#111', '#e6261f', '#0a5cff', '#008a4e', '#111', '#111', '#ffb400'];
+let track = [], end = 0, most = 1, pose = '';
+const lane = i => (i % 2 ? .28 : .72) * spine.clientWidth;
 const lay = () => {
-  const top = $('main').getBoundingClientRect().top;
+  end = $('footer').getBoundingClientRect().bottom + scrollY; most = Math.max(1, end - innerHeight);
   track = stops.map((s, i) => {
-    const b = s.getBoundingClientRect(), y0 = b.top - top, y1 = b.bottom - top, a = lane(i), z = lane(i + 1), m = y0 + (y1 - y0) * .55;
-    return { y0, y1, a, z, m, d: `M${a} ${y0}V${m}L${z} ${m + Math.abs(z - a)}V${y1}` };
+    const b = s.getBoundingClientRect(), final = i === stops.length - 1, y0 = i ? b.top + scrollY : HEAD + 8, y1 = final ? end - 12 : b.bottom + scrollY;
+    const a = lane(i), z = final ? a : lane(i + 1), m = y0 + (y1 - y0) * .55;
+    return { a, z, m, y1, d: `M${a} ${y0}V${m}L${z} ${m + Math.abs(z - a)}V${y1}` };
   });
-  mainTop = top + scrollY; rider.style.top = track[0].y0 + 'px'; rider.style.height = track.at(-1).y1 - track[0].y0 + 'px';
-  spine.style.height = $('main').offsetHeight + 'px';
-  $('#rail').innerHTML = track.map((t, i) => `<path d="${t.d}" stroke="${colours[i]}"/>`).join('');
+  const cap = (x, y, c) => `<path d="M${x - 15} ${y}h30" stroke="${c}"/>`, last = track.at(-1);
+  const rail = track.map((t, i) => `<path d="${t.d}" stroke="${colours[i]}"/>`).join('') + cap(track[0].a, HEAD + 8, colours[0]) + cap(last.a, last.y1, colours.at(-1));
+  $$('.rail').forEach(g => { g.innerHTML = rail; });
+  [spine, rider].forEach(e => { e.style.height = end + 'px'; });
   ride();
 };
-const ride = () => {                                     // the browser keeps the train level with the screen (sticky); this only changes lanes
+const ride = () => {                                     // only layers slide here, nothing is redrawn
   if (!track.length) return;
-  const y = Math.max(track[0].y0 + 36, Math.min(track.at(-1).y1 - 36, innerHeight * .5 + scrollY - mainTop));
-  const t = track.find(t => y <= t.y1) || track.at(-1), k = Math.max(0, Math.min(1, (y - t.m) / Math.abs(t.z - t.a)));
-  const next = `translateX(${t.a + (t.z - t.a) * k - 20}px) rotate(${Math.sin(k * Math.PI) ** .5 * (t.z > t.a ? -45 : 45)}deg)`;
+  const down = Math.max(0, Math.min(1, scrollY / most)) * (innerHeight - HEAD - 72 - 14), y = scrollY + HEAD + 36 + down;
+  const t = track.find(t => y <= t.y1) || track.at(-1), run = Math.abs(t.z - t.a), k = run ? Math.max(0, Math.min(1, (y - t.m) / run)) : 0;
+  const next = `translate(${t.a + (t.z - t.a) * k - 20}px,${down}px) rotate(${Math.sin(k * Math.PI) ** .5 * (t.z > t.a ? -45 : 45)}deg)`;
   if (next !== pose) car.style.transform = pose = next;
+  fill.style.transform = `translateY(${y - end}px)`; sheet.style.transform = `translateY(${end - y}px)`;
 };
 addEventListener('scroll', ride, { passive: true });
-const layObs = new ResizeObserver(lay); layObs.observe($('main'));
+addEventListener('resize', lay);
+const layObs = new ResizeObserver(lay); layObs.observe($('main')); layObs.observe($('footer'));
 /* ---- The ticket machine: the dial chooses a line on the map, the button prints a ticket showing how that app was made ---- */
 const jobs = [
-  { id: 'kansho', name: 'Kanshō', line: 'Browser and player', slip: ['One library for anime, TV shows and movies', 'Requirements approved before the first app change', '36 versions released', '254 test cases written', 'Version 2.0.1 waits for my phone test'] },
+  { id: 'kansho', name: 'Kanshō', line: 'Browser and player', slip: ['One library for anime, TV shows and movies', 'Require\u00adments approved before the first app change', '36 versions released', '254 test cases written', 'Version 2.0.1 waits for my phone test'] },
   { id: 'routines', name: 'Routines', line: 'Phone automation', slip: ['A phone that follows plain sentences', '13 tasks, each with its own brief', '45 versions released', '9 of 13 tasks sent back by the first review', 'Tried on my own phone'] },
   { id: 'tracker-recs', name: 'Tracker Recs', line: 'What to read next', slip: ['Ask two trackers, get one list', 'Two editions, one for manga and one for anime', '10 versions released', '69 test cases written', 'Checked every week against the apps'] },
 ];
