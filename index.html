@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rahul's apps</title>
+<meta name="description" content="Three Android apps, planned, directed and tested by Rahul and written with Claude.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Original drawings for the replica posters. The films are in the public domain in the US. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-moon" viewBox="0 0 90 130"><path fill="#20305c" d="M0 0h90v130H0z"/><g fill="#fff"><circle cx="12" cy="16" r="1.2"/><circle cx="70" cy="12" r="1.5"/><circle cx="80" cy="34" r="1"/><circle cx="24" cy="30" r="1"/></g><circle cx="45" cy="72" r="33" fill="#f6e3b0"/><path d="M45 39a33 33 0 1 1-26 53c30 8 48-20 26-53z" fill="#d9b978"/><circle cx="33" cy="66" r="3.4" fill="#20305c"/><path d="M33 86q11 8 23-1" stroke="#20305c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M44 74l-3 6h6" stroke="#20305c" stroke-width="2" fill="none"/><g transform="rotate(32 58 62)"><path d="M52 60V42q6-12 12 0v18z" fill="#e4593b"/><path d="M58 36q-6 0-6 6v18h4z" fill="#ff9a7d"/><circle cx="58" cy="47" r="2.4" fill="#fff"/></g></symbol>
+  <symbol id="p-metro" viewBox="0 0 90 130"><path fill="#e9a23b" d="M0 0h90v130H0z"/><path d="M45 52L0 0h20zM45 52L38 0h14zM45 52L70 0h20zM45 52L0 34v18zM45 52l45-18v18z" fill="#f7cf7f"/><path d="M8 130V74h16v56zM68 130V66h14v64z" fill="#a5522a"/><path d="M26 130V54h10V40h18v14h10v76z" fill="#5a2a2c"/><path d="M45 40h9v14h10v76H45z" fill="#3c1b24"/><path d="M42 40V20l3-8 3 8v20z" fill="#5a2a2c"/><path d="M0 98q45-26 90 0v7Q45 79 0 105z" fill="#f7cf7f"/><g fill="#f7cf7f"><path d="M31 64h3v5h-3zM38 64h3v5h-3zM31 74h3v5h-3zM50 60h3v5h-3zM57 60h3v5h-3zM50 72h3v5h-3zM12 82h3v5h-3zM73 76h3v5h-3z"/></g></symbol>
+  <symbol id="p-nos" viewBox="0 0 90 130"><path fill="#b9c7a6" d="M0 0h90v130H0z"/><path d="M0 130V112h18V98h18V84h18V70h18V56h18v74z" fill="#5d6f58"/><path d="M18 98h18v4H18zM36 84h18v4H36zM54 70h18v4H54zM72 56h18v4H72zM0 112h18v4H0z" fill="#7f9276"/><path d="M34 84V46q-2-20 9-22 11 2 9 22l14-10 4-9 1 8 6-5-4 8 6 1-9 4-18 16v25z" fill="#1f2a26"/><path d="M34 32l-5-7 8 3zM52 32l5-7-8 3z" fill="#1f2a26"/></symbol>
+  <symbol id="p-train" viewBox="0 0 90 130"><path fill="#8fd0e8" d="M0 0h90v130H0z"/><g fill="#fff"><circle cx="34" cy="38" r="10"/><circle cx="48" cy="28" r="13"/><circle cx="66" cy="22" r="10"/></g><path d="M0 92q24-18 46-6t44-8v52H0z" fill="#3e8f6b"/><path d="M0 108h90v5H0z" fill="#5b3a2a"/><path d="M22 66h40v26H22z" fill="#c93c33"/><path d="M22 66h40v8H22z" fill="#e8675a"/><path d="M58 54h22v38H58z" fill="#2b2f45"/><path d="M63 60h12v12H63z" fill="#ffd27a"/><path d="M55 50h28v5H55zM28 48h9l2 18H26z" fill="#1b1d2e"/><path d="M22 84L8 104h16z" fill="#1b1d2e"/><g fill="#1b1d2e" stroke="#e8b04b" stroke-width="2.4"><circle cx="32" cy="98" r="9"/><circle cx="52" cy="98" r="9"/><circle cx="72" cy="98" r="9"/></g></symbol>
+  <symbol id="p-sword" viewBox="0 0 90 130"><path fill="#f4ead6" d="M0 0h90v130H0z"/><circle cx="45" cy="50" r="28" fill="#d8392f"/><path d="M0 104q22-16 45-4t45-6v36H0z" fill="#27415e"/><path d="M0 114q22-12 45-2t45-4v22H0z" fill="#3f6488"/><g transform="rotate(38 45 65)"><path d="M42 8q6 4 6 14v60h-6z" fill="#e9eef2"/><path d="M42 8v74h2.4V11z" fill="#9fb0bd"/><path d="M36 82h18v4H36z" fill="#caa03c"/><path d="M41.500 86h8v28h-8z" fill="#2a2333"/><path d="M41.500 91l8 5M41.500 99l8 5M41.500 107l8 5" stroke="#caa03c" stroke-width="1.6"/></g></symbol>
+  <symbol id="p-clock" viewBox="0 0 90 130"><path fill="#f2b5a7" d="M0 0h90v130H0z"/><path d="M0 0h40v130H0z" fill="#9c4a55"/><path d="M40 0h6v130h-6z" fill="#74323f"/><path d="M8 82h10v16H8zM24 82h10v16H24zM8 106h10v16H8zM24 106h10v16H24z" fill="#f7d6a0"/><circle cx="42" cy="42" r="28" fill="#74323f"/><circle cx="42" cy="42" r="24" fill="#fff6e6"/><path d="M42 21v5M42 58v5M21 42h5M58 42h5" stroke="#3a2030" stroke-width="2.4"/><path d="M42 42l-9-10M42 42l19 6" stroke="#3a2030" stroke-width="3.4" stroke-linecap="round"/><g stroke="#2b2338" stroke-linecap="round" fill="none"><path d="M61 49v16M66 52l-5 12" stroke-width="3.4"/><path d="M62 66l1 18" stroke-width="8"/><path d="M61 86l-5 16M65 86l7 13" stroke-width="4"/></g><circle cx="65" cy="59" r="4.500" fill="#ffe0c8"/><path d="M59 56.500h12v-2H59z" fill="#e9c779"/></symbol>
+</svg>
+
+<header>
+  <nav aria-label="Sections">
+    <a class="home" href="#main" aria-label="Top"><svg viewBox="8 26 92 56" aria-hidden="true"><path fill="#FF7A59" d="M12 54Q54 10 96 54Q54 98 12 54Z"/><circle cx="54" cy="54" r="20" fill="#1B1B3A"/><path fill="#fff" d="M48 43l18 11-18 11z"/></svg>Rahul</a>
+    <span class="links"><a href="#kansho">Kanshō</a><a href="#routines">Routines</a><a href="#tracker-recs">Tracker Recs</a><a href="#how">How I direct AI</a><a href="#numbers">Numbers</a></span>
+  </nav>
+</header>
+
+<main id="main">
+<svg id="spine" aria-hidden="true"><g id="rail"></g></svg>
+<div id="rider" aria-hidden="true"><svg id="car" viewBox="-20 -36 40 72"><rect x="-13" y="-30" width="26" height="60" rx="8" fill="#111" stroke="#fff" stroke-width="4"/><path d="M-6-20H6v9H-6zM-6-4H6v9H-6zM-6 12H6v9H-6z" fill="#fff"/></svg></div>
+<section class="hero">
+  <div class="wrap">
+    <div class="say"><h1>I build Android apps by directing AI</h1>
+      <p>I choose the idea, set the rules and judge the result on my own phone. Claude writes the code. Here are the three projects that came out of it.</p>
+      <div class="pick" role="group" aria-label="Look at a project">
+        <a href="#kansho" data-look="kansho"><b>Kanshō</b><span>Browser and player</span></a>
+        <a href="#routines" data-look="routines"><b>Routines</b><span>Phone automation</span></a>
+        <a href="#tracker-recs" data-look="recs"><b>Tracker Recs</b><span>What to read next</span></a>
+      </div></div>
+    <div class="rig">
+      <div class="machine">
+        <div class="map"><svg viewBox="8 14 706 632" role="img" aria-label="A metro map. The Kanshō, Routines and Tracker Recs lines cross at one station called How I direct AI.">
+      <g class="ln" data-l="kansho"><path id="l0" d="M40 130H250L430 310H680" stroke="#e6261f"/></g>
+      <g class="ln" data-l="routines"><path id="l1" d="M40 470H220L470 220V50" stroke="#0a5cff"/></g>
+      <g class="ln" data-l="recs"><path id="l2" d="M170 610H340L405 545V150L475 80H680" stroke="#008a4e"/></g>
+      <g class="ln" data-l="kansho"><circle cx="120" cy="130" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="120" y="108" text-anchor="middle">Library</text><circle cx="225" cy="130" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="225" y="108" text-anchor="middle">Browser</text><circle cx="530" cy="310" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="530" y="348" text-anchor="middle">Player</text><circle cx="640" cy="310" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="640" y="348" text-anchor="middle">Teach a site</text><circle cx="40" cy="130" r="25" fill="#e6261f"/><text class="r" x="40" y="139" text-anchor="middle">K</text></g>
+      <g class="ln" data-l="routines"><circle cx="120" cy="470" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="120" y="448" text-anchor="middle">When</text><circle cx="205" cy="470" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="205" y="448" text-anchor="middle">Do</text><circle cx="470" cy="175" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="492" y="182" text-anchor="start">Only if</text><circle cx="40" cy="470" r="25" fill="#0a5cff"/><text class="r" x="40" y="479" text-anchor="middle">R</text></g>
+      <g class="ln" data-l="recs"><circle cx="270" cy="610" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="270" y="588" text-anchor="middle">MangaBaka</text><circle cx="405" cy="430" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="427" y="437" text-anchor="start">AniList</text><circle cx="600" cy="80" r="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="600" y="58" text-anchor="middle">Merged list</text><circle cx="170" cy="610" r="25" fill="#008a4e"/><text class="r" x="170" y="619" text-anchor="middle">T</text></g>
+      <circle cx="405" cy="285" r="21" fill="#fff" stroke="#111" stroke-width="8"/><text class="x" x="372" y="292" text-anchor="end">How I direct AI</text>
+      <path style="stroke-width:9;animation:none" d="M680 292v36M452 50h36M680 62v36" stroke="#111"/></svg><svg aria-hidden="true" viewBox="8 14 706 632"><g id="trains"><rect/><rect/><rect/></g></svg><svg aria-hidden="true" viewBox="8 14 706 632">
+    </svg></div>
+        <div class="deck">
+          <div class="dialbox"><span class="p0">K</span><span class="p1">R</span><span class="p2">T</span><div id="dial" role="slider" tabindex="0" aria-label="Project" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><i></i></div><small>Turn to choose</small></div>
+          <div class="mid"><div class="lcd"><b id="lcd1"></b><span id="lcd2"></span></div><ol id="leds"><li>Idea</li><li>Plan</li><li>Build</li><li>Check</li><li>Test</li></ol></div>
+          <div class="push"><button id="print" type="button" aria-label="Print the ticket"></button><small>Press to print</small></div>
+        </div>
+        <div class="slot"></div>
+      </div>
+      <div class="feed"><div id="slip" aria-live="polite"></div></div>
+      <button id="pause" type="button" aria-pressed="false">Pause motion</button>
+    </div>
+  </div>
+</section>
+
+<section id="kansho" class="kansho">
+  <div class="wrap">
+    <div class="head">
+      <h2>Kanshō is one library for everything I watch</h2>
+      <p>鑑賞 (kanshō) means watching and appreciating. The app puts a browser with an ad blocker, a video player and a library that remembers my progress in one place.</p>
+    </div>
+    <div class="stage">
+      <figure class="fphone">
+        <div class="phone lib" aria-label="Replica of the Kanshō library screen">
+          <div class="bar"><span>9:41</span><i></i></div>
+          <h3>Library</h3>
+          <div class="tabs"><span>Anime</span><span>TV shows</span><b>Movies</b></div>
+          <small>Continue watching</small>
+          <div class="cont"><svg viewBox="0 30 90 52" preserveAspectRatio="xMidYMid slice"><use href="#p-moon" width="90" height="130"/></svg><div><b>A Trip to the Moon</b><span>5 min left</span><i><u style="width:64%"></u></i></div></div>
+          <div class="grid" id="posters"></div>
+          <div class="tabbar"><b>Library</b><span>Updates</span><span>Browser</span><span>Browse</span><span>More</span></div>
+        </div>
+        <figcaption>Library, a replica</figcaption>
+      </figure>
+      <div class="side">
+        <figure>
+          <div class="tv"><div class="player paused" id="player" aria-label="Replica of the Kanshō player">
+            <div id="ch"><div id="stage"><svg viewBox="0 0 640 300"><path fill="#16203f" d="M0 0h640v300H0z"/><g fill="#fff" id="stars"></g><path d="M0 262q160-52 320-20t320-14v72H0z" fill="#3b4f86"/><path d="M0 280q160-36 320-10t320-8v38H0z" fill="#23315d"/><circle cx="440" cy="138" r="86" fill="#f6e3b0"/><path d="M440 52a86 86 0 1 1-68 138c78 21 125-52 68-138z" fill="#d9b978"/><circle cx="410" cy="122" r="9" fill="#16203f"/><path d="M408 176q28 20 60-2" stroke="#16203f" stroke-width="7" fill="none" stroke-linecap="round"/></svg><div id="rocket" class="rocket"><svg viewBox="0 0 640 300"><g transform="rotate(68)"><path d="M-13 24V-14q13-26 26 0v38z" fill="#e4593b"/><path d="M0-28q-13 2-13 14v38h9z" fill="#ff9a7d"/><circle cy="-5" r="5" fill="#fff"/><path d="M-13 24l-9 12h13zM13 24l9 12H9z" fill="#a8371f"/><path d="M-7 27h14l-7 26z" fill="#ffc857"/></g></svg></div></div></div><div id="snow"></div>
+            <div class="ctl">
+              <b>A Trip to the Moon</b>
+              <button id="play" type="button" aria-label="Play the replica"><svg viewBox="0 0 24 24"><path class="pl" d="M7 4l13 8-13 8z"/><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+              <div class="seek"><button id="skip" type="button">Skip intro</button><div><span id="now">04:10</span><i><u id="prog"></u></i><span>12:55</span></div></div>
+            </div>
+          </div>
+          <div class="tvp"><div><button id="chan" type="button" aria-label="Next channel"><i></i></button><small>Channel <span id="chno">1</span></small></div><div class="grille"></div></div></div>
+          <figcaption>Player, a replica you can press. Any show's opening can be marked once and skipped from then on.</figcaption>
+        </figure>
+        <figure>
+          <div class="teach" id="teach" data-step="0">
+            <div class="addr">a-site-you-added.example</div>
+            <button class="find" type="button" id="t-find">Search</button>
+            <div class="cards" id="t-cards"></div>
+            <p id="t-say" aria-live="polite">Teach it a site: tap the search box.</p>
+          </div>
+          <figcaption>Teach Kanshō, simplified. When it can't read a site you added, two taps show it the pattern.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="cols">
+      <div><h3>What I added to Anikku</h3><p>Website sources, the browser, TMDB details, ratings, collections, profiles, safer migration, a sleep timer and a new look. The base app and its player come from the open source projects credited below.</p></div>
+      <div><h3>The hard part</h3><p>Every website is built differently. Kanshō first looks for the pattern by itself. When it can't find one, two taps teach it, and it can also learn while I browse, with an undo.</p></div>
+      <div><h3>What it is not</h3><p>Kanshō is just a browser and a player, made for personal use. It is not a streaming service. It ships with no websites, no extensions and no content, and it never bypasses DRM, subscriptions or region locks.</p></div>
+    </div>
+    <a class="go" href="https://github.com/itsLilR/Kansho">Kanshō on GitHub</a>
+  </div>
+</section>
+
+<section id="routines" class="routines">
+  <div class="wrap">
+    <div class="head">
+      <h2>Routines runs my phone from plain sentences</h2>
+      <p>Each automation reads the way you would say it. Every part is a small block, so a new ability is one new file. Tap a part to change it.</p>
+    </div>
+    <div class="sentence" id="sentence"></div>
+    <div class="shots">
+      <figure><img src="img/routines-home.webp" width="540" height="1170" loading="lazy" alt="Routines home screen with active mode, battery, Wi-Fi, water and macros"><figcaption>Home shows what is active now</figcaption></figure>
+      <figure><img src="img/routines-automation-editor.webp" width="540" height="1170" loading="lazy" alt="Automation editor with When, Do and Only if steps"><figcaption>The editor: When, Do, Only if</figcaption></figure>
+      <figure><img src="img/routines-water.webp" width="540" height="1170" loading="lazy" alt="Water screen with a half-full bottle and today's drinks"><figcaption>A bottle that fills through the day</figcaption></figure>
+      <div class="notes">
+        <h3>Modes put things back</h3><p>Sleep mode goes silent and dims the screen. Switch it off and every setting it touched returns to what it was.</p>
+        <h3>The log explains itself</h3><p>When an automation doesn't run, the log says which condition stopped it.</p>
+        <h3>Sunrise works offline</h3><p>Sun times are worked out on the phone, without the internet, and move with the seasons.</p>
+        <a class="go" href="https://github.com/itsLilR/routines">Routines on GitHub</a>
+      </div>
+    </div>
+    <p class="fine">Screens are replicas with sample data, rendered from the app's real layouts. They are not device screenshots.</p>
+  </div>
+</section>
+
+<section id="tracker-recs" class="recs">
+  <div class="wrap">
+    <div class="head">
+      <h2>Tracker Recs agrees on what to read next</h2>
+      <p>An extension for Mihon and its forks that asks two trackers for suggestions and merges the answers. A title both suggest ranks higher. My own scores never affect the order.</p>
+    </div>
+    <div class="merge" id="merge">
+      <div class="src a"><h3><svg viewBox="0 0 40 38" aria-hidden="true"><path fill="#1F2A44" d="M20 0l6 12.500 14 2-10 9.500 2.400 14L20 31.300 7.600 38 10 24 0 14.500l14-2z"/></svg>MangaBaka</h3><ol></ol></div>
+      <div class="out"><h3>Merged</h3><ol></ol><button id="remerge" type="button">Merge again</button></div>
+      <div class="src b"><h3><svg viewBox="0 0 40 38" aria-hidden="true"><path fill="#FFC857" stroke="#1F2A44" stroke-width="2" d="M20 2l5.500 11.500 12.500 2-9 8.500 2 12.500-11-6-11 6 2-12.500-9-8.500 12.500-2z"/></svg>AniList</h3><ol></ol></div>
+    </div>
+    <div class="cols">
+      <div><h3>It only recommends</h3><p>There is nothing to read or watch inside it. It shows titles, and you look for them in the sources you already use.</p></div>
+      <div><h3>It watches for breakage</h3><p>A weekly check confirms that the apps still accept the extension, so there is time to adapt before an update breaks it.</p></div>
+      <div><h3>It comes in two editions</h3><p>One for manga, and one for anime apps such as Kanshō. The titles above are invented samples.</p><a class="go" href="https://github.com/itsLilR/tracker-recs">Tracker Recs on GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How I direct AI</h2>
+      <p>I decide what gets built, in what order, and when it is good enough. Claude writes the code and most of the notes. These are the six habits I use, with a real example of each.</p>
+    </div>
+    <div class="line"><ol class="steps">
+      <li><h3>Agree the requirements first</h3><p>I approved a written list of requirements before Kanshō's first app change. Later, a review compared the code with that list. It found that moving many shows at once accepted every match, although I had asked to confirm each one. That was fixed in the same milestone.</p><a href="https://github.com/itsLilR/Kansho/blob/kansho/docs/M4-gap-review.md">See the gap review</a></li>
+      <li><h3>Put the work in order</h3><p>New ideas go on one ranked list, not straight into the code. On the first evening, that list was reordered as I tried the app and reported what felt wrong.</p><a href="https://github.com/itsLilR/Kansho/blob/ea7be1dc0/docs/TODO.md">See the ranked list</a></li>
+      <li><h3>Split the work so it can run side by side</h3><p>Separate jobs get separate sessions, each on its own branch. Kanshō has 51 of these branches, and all of them have been merged.</p><a href="https://github.com/itsLilR/Kansho/branches/all">See the branches</a></li>
+      <li><h3>Give every open question a default</h3><p>I asked for the questions that needed me to be collected in one place. Each has a default, so work carries on if I am away. For example, if a site's layout can't be detected, the app says so and opens the page in the browser.</p><a href="https://github.com/itsLilR/Kansho/blob/kansho/docs/user-inputs.md">See the questions</a></li>
+      <li><h3>Never let the builder mark its own work</h3><p>In Routines, one Claude session builds a task and a fresh one reviews it. The first review sent back 9 of 13 tasks. One review found that the release script could publish an app signed with the wrong key, and a guard was added. This follows the open-source Superpowers workflow.</p><p>The reviewer is told to treat the builder's report as unproven and check every claim against the code itself.</p></li>
+      <li><h3>Schedule checks, and let them do nothing</h3><p>Scheduled runs look for finished work and write a short report. There are 11 reports so far. Several chose not to publish because another session was still working. Version 2.0.1 is still waiting for my own test on the phone.</p><a href="https://github.com/itsLilR/Kansho/blob/kansho/docs/overnight-status.md">See the reports</a></li>
+    </ol><svg id="stepline" aria-hidden="true"><path id="track"/><path id="done"/></svg><svg id="steptrain" viewBox="-28 -18 56 36" aria-hidden="true"><rect x="-23" y="-13" width="46" height="26" rx="6"/><path style="fill:#111;stroke:none" d="M-15-6h8V6h-8zM-3-6h8V6h-8zM9-6h7V6H9z"/></svg></div>
+    <div class="tech">
+      <h3 class="big">Prompt techniques I rely on</h3>
+      <p>These are techniques from my Kanshō chats, reworded for clarity. They are not my exact prompts.</p>
+      <div class="sheet">
+        <div><h4>Planning</h4><dl>
+          <dt>Plan first, build later</dt><dd>Add every idea to the to-do list, and change nothing until the time I set.</dd><dd class="res">The list was written and reordered before any of that work began.</dd>
+          <dt>Split by priority</dt><dd>Divide the work into three jobs at a time, most important first.</dd><dd class="res">Three sessions worked side by side, and their work was merged the same night.</dd></dl></div>
+        <div><h4>Fixing</h4><dl>
+          <dt>Say what I see and what I expect</dt><dd>The "What's new" screen shows future updates. It should show what is already released, and "What's coming" should show the plans.</dd><dd class="res">Each screen now has one clear job.</dd>
+          <dt>Fix the cause, not just the error</dt><dd>Find out why the build failed, then make sure it can't fail that way again.</dd><dd class="res">The build check now retries when a download is temporarily refused. <a href="https://github.com/itsLilR/Kansho/commit/b0ff49c28">See the fix</a></dd></dl></div>
+        <div><h4>Checking</h4><dl>
+          <dt>Set a safety rule once</dt><dd>Back up my data before every install or update.</dd><dd class="res">A script now stops the install if it finds no backup. <a href="https://github.com/itsLilR/Kansho/blob/kansho/scripts/phone-backup.sh">See the script</a></dd>
+          <dt>Ask if it still makes sense</dt><dd>Compare the new features with what was already there, and remove anything that overlaps.</dd><dd class="res">Two similar buttons became one, and the changes were written up. <a href="https://github.com/itsLilR/Kansho/blob/kansho/docs/coherence-review.md">See the overlap review</a></dd></dl></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers" class="numbers">
+  <div class="wrap">
+    <div class="head"><h2>Nine of 13 tasks were sent back</h2><p>That is the process working. On the first day of Routines, a fresh AI reviewer checked 13 tasks and raised 24 important problems. The reviewer was also Claude, so this shows how I work, not an independent score.</p></div>
+    <figure class="chart">
+      <h3>Important problems raised in each first review</h3>
+      <div class="key"><span><i style="background:var(--coral)"></i>Sent back for fixes</span><span><i style="background:#C3C1F0"></i>Passed</span></div>
+      <div id="bars"></div>
+      <figcaption>A task can pass with one problem to fix.</figcaption>
+      <details><summary>Show as a table</summary><table id="tbl"></table></details>
+    </figure>
+    <dl class="kpi" id="kpi">
+      <div class="lead"><dt>lines of code written across the three projects</dt><dd data-c="code_lines">37,384</dd><p>17,427 Kanshō, 16,265 Routines, 3,692 Tracker Recs. Claude wrote them and I directed the work. Tests are included. Blank lines and the code Kanshō is built on are not.</p></div>
+      <div><dt>automated test cases written</dt><dd data-c="test_cases">708</dd><p>385 Routines, 254 Kanshō, 69 Tracker Recs. This counts tests that exist, not coverage.</p></div>
+      <div><dt>versions released</dt><dd data-c="releases">91</dd><p>45 Routines, 36 Kanshō, 10 Tracker Recs. Many are small fixes.</p></div>
+      <div><dt>from first commit to first release</dt><dd>4 h 6 min</dd><p>Routines, built from nothing, on 13 December 2026</p></div>
+      <div><dt>commits made with Claude</dt><dd data-c="ai_commits">374 of 375</dd><p>Not counting merges, or anything in Kanshō from before I started</p></div>
+    </dl>
+    <p class="fine">Counted from the three repositories on <span id="asof">23 December 2026</span>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h2>Built on other people's work</h2><p>Kanshō is a fork of <a href="https://github.com/komikku-app/anikku">Anikku</a>, which builds on <a href="https://github.com/aniyomiorg/aniyomi">Aniyomi</a> and <a href="https://github.com/mihonapp/mihon">Mihon</a>. Thank you to everyone who made them. It keeps their Apache 2.0 licence and is not affiliated with any of them.</p></div>
+    <div><h2>Personal use</h2><p>I made these apps for myself. They include no websites to watch from and no pirated content. What you add to them is your own responsibility.</p></div>
+    <div><h2>Find me</h2><p><a href="https://github.com/itsLilR">github.com/itsLilR</a></p><p>Poster drawings are original, made for this page. The films they show are in the public domain in the United States.</p></div>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+ "source": "review.md files in itsLilR/routines",
+ "tasks": [
+  {
+   "name": "Project setup, signing and release script",
+   "passed": true,
+   "important": 1
+  },
+  {
+   "name": "Rule engine core",
+   "passed": false,
+   "important": 1
+  },
+  {
+   "name": "Storage",
+   "passed": false,
+   "important": 3
+  },
+  {
+   "name": "Places and geofencing",
+   "passed": false,
+   "important": 2
+  },
+  {
+   "name": "Tailscale action",
+   "passed": false,
+   "important": 2
+  },
+  {
+   "name": "Water scheduling algorithm",
+   "passed": true,
+   "important": 0
+  },
+  {
+   "name": "Water reminders and live notification",
+   "passed": false,
+   "important": 5
+  },
+  {
+   "name": "Water screen",
+   "passed": true,
+   "important": 0
+  },
+  {
+   "name": "Resizable widget",
+   "passed": false,
+   "important": 3
+  },
+  {
+   "name": "Rule editor, log and navigation",
+   "passed": false,
+   "important": 2
+  },
+  {
+   "name": "First-run setup and health check",
+   "passed": false,
+   "important": 2
+  },
+  {
+   "name": "Big-button notification",
+   "passed": false,
+   "important": 3
+  },
+  {
+   "name": "On-time reminders",
+   "passed": true,
+   "important": 0
+  }
+ ]
+}
