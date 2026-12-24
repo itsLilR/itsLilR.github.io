@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:27:12Z",
+ "generated_at": "2026-12-24T10:33:47Z",
  "figures": [
   {
    "id": "first_review_pass",
@@ -53,17 +53,17 @@
   },
   {
    "id": "code_lines",
-   "value": 38621,
+   "value": 38638,
    "by_project": {
     "kansho": 18190,
     "routines": 16265,
     "tracker-recs": 3798,
-    "underfall": 368
+    "underfall": 385
    }
   },
   {
    "id": "time_saved",
-   "value": 290,
+   "value": 140,
    "by_project": {}
   }
  ]
