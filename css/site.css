@@ -171,3 +171,10 @@ section[id]{padding:0 0 clamp(64px,8vw,110px)}section[id] .wrap,footer .wrap{pad
 .deep::before,.deep::after{content:"";position:absolute;top:9px;left:10%;width:80%;height:10px;background:#444}.deep::after{background:var(--u);transform-origin:0 50%;transform:scaleX(var(--at,0));filter:brightness(1.400)}
 .deep li{padding-top:36px;position:relative;z-index:1;line-height:1.300}.deep li::before{content:"";box-sizing:border-box;position:absolute;top:0;left:50%;translate:-50% 0;width:28px;height:28px;border-radius:50%;background:#111;border:6px solid #777;transition:background .2s,border-color .2s}.deep li.on::before{background:var(--a);border-color:#fff}.deep b{display:block;font-weight:800}.deep span{font-size:15px;color:#d8d8d8}
 @media(max-width:760px){.dig{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.shaft{height:380px}.board{padding:4px}.board dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.board dl div{padding:9px 9px 5px}.board dt{font-size:14px}.board dd{font-size:20px}.acts{grid-template-columns:1fr 1fr}.board p{min-height:1.350em}.deep{padding:0 0 8px}.deep b{font-size:14px}.deep span{font-size:14px}}
+
+/* ---- Credits: one stop per project, in its line colour ---- */
+footer .credits{grid-column:1/-1}.credits>p{max-width:72ch}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,44px);margin-top:32px}
+.uses>div{border-top:6px solid var(--c);padding-top:14px}.uses h3{font-size:19px;margin-bottom:8px}.uses ul{list-style:none;margin:0;padding:0}.uses li+li{margin-top:10px}
+@media(max-width:1000px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.uses{grid-template-columns:minmax(0,1fr)}}
