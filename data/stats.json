@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:20:04Z",
+ "generated_at": "2026-12-24T10:27:12Z",
  "figures": [
   {
    "id": "first_review_pass",
@@ -60,6 +60,11 @@
     "tracker-recs": 3798,
     "underfall": 368
    }
+  },
+  {
+   "id": "time_saved",
+   "value": 290,
+   "by_project": {}
   }
  ]
 }
