@@ -5,7 +5,7 @@ let paused = false;
 const still = () => paused || reduced.matches;
 
 /* ---- Trains on the hero map. Pointing at a project lights up its line. ---- */
-const lines = [0, 1, 2].map(i => $('#l' + i)), trains = $$('#trains rect'), len = lines.map(l => l.getTotalLength());
+const lines = [0, 1, 2, 3].map(i => $('#l' + i)), trains = $$('#trains rect'), len = lines.map(l => l.getTotalLength());
 trains.forEach(t => { t.setAttribute('width', 46); t.setAttribute('height', 20); t.setAttribute('x', -23); t.setAttribute('y', -10); t.setAttribute('rx', 6); });
 let clock = 0, prev = 0, mapSeen = true;
 // the route is measured once, so moving a train is only a lookup
@@ -23,7 +23,7 @@ place(); requestAnimationFrame(run);
 const mapObs = new IntersectionObserver(([e]) => { mapSeen = e.isIntersecting; }); mapObs.observe($('.map'));
 /* ---- The line on the left is a progress bar: the train goes from the top of the screen to the bottom while the page goes from start to end ---- */
 const spine = $('#spine'), rider = $('#rider'), car = $('#car'), fill = $('#fill'), sheet = $('#fill svg'), HEAD = 64;
-const stops = [$('.hero'), ...$$('main section[id]'), $('footer')], colours = ['#111', '#e6261f', '#0a5cff', '#008a4e', '#111', '#111', '#ffb400'];
+const stops = [$('.hero'), ...$$('main section[id]'), $('footer')], colours = ['#111', '#e6261f', '#0a5cff', '#008a4e', '#9a1fb5', '#111', '#111', '#ffb400'];
 let track = [], end = 0, most = 1, pose = '';
 const lane = i => (i % 2 ? .28 : .72) * spine.clientWidth;
 const lay = () => {
@@ -55,14 +55,15 @@ const jobs = [
   { id: 'kansho', name: 'Kanshō', line: 'Browser and player', slip: ['One library for anime, TV shows and movies', 'Require\u00adments approved before the first app change', '36 versions released', '254 test cases written', 'Version 2.0.1 waits for my phone test'] },
   { id: 'routines', name: 'Routines', line: 'Phone automation', slip: ['A phone that follows plain sentences', '13 tasks, each with its own brief', '45 versions released', '9 of 13 tasks sent back by the first review', 'Tried on my own phone'] },
   { id: 'tracker-recs', name: 'Tracker Recs', line: 'What to read next', slip: ['Ask two trackers, get one list', 'Two editions, one for manga and one for anime', '10 versions released', '69 test cases written', 'Checked every week against the apps'] },
+  { id: 'underfall', name: 'Underfall', line: 'Endless digging', slip: ['A digging game with no last level', 'A browser version first, to get the feel right', 'An Android app, version 0.12.0', 'Speed fixed, from 40 to 60 frames a second', 'Tried on my own phone'] },
 ];
 const dial = $('#dial'), slip = $('#slip'), leds = $$('#leds li'); let job = 0, printNo = 0;
 const turn = i => {
-  job = Math.max(0, Math.min(2, i));
-  dial.style.setProperty('--a', (job - 1) * 58 + 'deg');
+  job = Math.max(0, Math.min(3, i));
+  dial.style.setProperty('--a', (job - 1.5) * 52 + 'deg');
   dial.setAttribute('aria-valuenow', job + 1); dial.setAttribute('aria-valuetext', jobs[job].name);
-  $('.machine').style.setProperty('--c', ['#e6261f', '#0a5cff', '#008a4e'][job]); slip.style.setProperty('--c', ['#e6261f', '#0a5cff', '#008a4e'][job]);
-  $$('.ln').forEach(l => l.classList.toggle('on', l.dataset.l === ['kansho', 'routines', 'recs'][job]));
+  $('.machine').style.setProperty('--c', ['#e6261f', '#0a5cff', '#008a4e', '#9a1fb5'][job]); slip.style.setProperty('--c', ['#e6261f', '#0a5cff', '#008a4e', '#9a1fb5'][job]);
+  $$('.ln').forEach(l => l.classList.toggle('on', l.dataset.l === ['kansho', 'routines', 'recs', 'underfall'][job]));
   $('#lcd1').textContent = jobs[job].name; $('#lcd2').textContent = jobs[job].line;
 };
 const ticket = (j, stages) => `<p class="t"><b>${j.name}</b><a href="#${j.id}">Go to ${j.name}</a></p><ol>${j.slip.map((s, i) => `<li><b>${stages[i]}</b>${s}</li>`).join('')}</ol>`;
@@ -89,13 +90,13 @@ dial.addEventListener('pointerdown', e => { held = { x: e.clientX, y: e.clientY,
 dial.addEventListener('pointermove', e => {
   if (!held) return;
   if (Math.hypot(e.clientX - held.x, e.clientY - held.y) > 6) held.moved = true;
-  if (held.moved) go(angle(e) < -29 ? 0 : angle(e) > 29 ? 2 : 1);
+  if (held.moved) go(Math.max(0, Math.min(3, Math.round(angle(e) / 52 + 1.5))));
 });
-dial.addEventListener('pointerup', () => { if (held && !held.moved) go((job + 1) % 3); held = null; });
+dial.addEventListener('pointerup', () => { if (held && !held.moved) go((job + 1) % 4); held = null; });
 dial.addEventListener('pointercancel', () => { held = null; });
 dial.addEventListener('keydown', e => {
   const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return;
-  e.preventDefault(); go(Math.max(0, Math.min(2, job + d)));
+  e.preventDefault(); go(Math.max(0, Math.min(3, job + d)));
 });
 $('#print').onclick = print;
 $$('.pick a').forEach((a, i) => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(i); }); a.addEventListener('focus', () => go(i)); });
@@ -283,5 +284,125 @@ fetch('data/reviews.json').then(r => r.json()).then(({ tasks }) => {
   const listObs = new ResizeObserver(layout); listObs.observe(list); listObs.observe(document.body);
   addEventListener('scroll', follow, { passive: true });
   $('#pause').addEventListener('click', follow);
+}
+
+/* ---- Underfall: a small, simplified version of the digging. The ship digs by itself; the pointer only aims. ---- */
+{
+  const cv = $('#shaft'), g = cv.getContext('2d'), rock = document.createElement('canvas'), rg = rock.getContext('2d');
+  const CELL = 8, SHIP = 54, GAP = 9, DEEP = [0, 100, 300, 500, 1000];
+  const SKIN = [[255, 122, 84, 74, 30, 36], [120, 150, 255, 36, 42, 92], [84, 255, 196, 26, 66, 56], [222, 130, 255, 66, 32, 88]];   // edge and body colour, a new one every 60 m
+  let W = 0, H = 0, cols = 0, high = 0, img, rows = [], first = 0, cam = 0, seed = 7, gold = 0, power = 0, speed = 1, shipX = .5, sweep = 0, dir = 1, aim = null, bits = [], spin = 0, seen = false, going = false, was = 0, left = 0, hit = null, told = '';
+  const rnd = (x, y) => { let h = Math.imul(x + 91, 374761393) + Math.imul(y + 17, 668265263) + Math.imul(seed, 974634533); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
+  const soft = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), u = x - X, v = y - Y, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (rnd(X, Y) * (1 - a) + rnd(X + 1, Y) * a) * (1 - b) + (rnd(X, Y + 1) * (1 - a) + rnd(X + 1, Y + 1) * a) * b; };
+  const make = y => {                                    // one row of ground: rock with caves, and what is buried in it
+    const cells = new Float32Array(cols), things = [];
+    for (let x = 0; x < cols; x++) {
+      const cave = y > 14 && soft(x / 13, y / 10) * .7 + soft(x / 5, y / 5) * .3 > .69;
+      cells[x] = cave || y < soft(x / 9, 3) * 5 ? 0 : 1;
+      if (cells[x] && x > 1 && x < cols - 2) {
+        const vein = soft(x / 6 + 40, y / 5 + 80), r = rnd(x * 7, y * 3);
+        if (vein > .76 && r < .26) things.push([x, 0]); else if (r > .9935) things.push([x, 1]); else if (r < .0055) things.push([x, 2]);
+      }
+    }
+    return { cells, things };
+  };
+  const row = y => { while (first + rows.length <= y) rows.push(make(first + rows.length)); return rows[y - first]; };
+  const solid = (x, y) => y >= first && x >= 0 && x < cols && row(y).cells[x] > 0;
+  const metres = () => Math.max(0, (cam + GAP) * .5);
+  const boost = m => m < 100 ? 0 : Math.floor(1.5 * (m / 100) ** 1.8) / 10;      // the rule from the game
+  const fresh = () => { rows = []; first = 0; cam = -GAP; bits = []; seed = seed * 31 % 9973 + 1; };
+  const size = () => {
+    const b = cv.getBoundingClientRect(), k = Math.min(1.5, devicePixelRatio || 1); if (!b.width) return;
+    const was = cols; W = b.width; H = b.height; cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
+    cols = Math.ceil(W / CELL); high = Math.ceil(H / CELL) + 2; rock.width = cols; rock.height = high; img = rg.createImageData(cols, high);
+    if (cols !== was) { fresh(); for (let i = 0; i < 500; i++) step(); }
+    draw();
+  };
+  const dig = (cx, cy, r, d) => {
+    for (let y = Math.max(first, cy - r); y <= cy + r; y++) for (let x = Math.max(0, cx - r); x <= Math.min(cols - 1, cx + r); x++) {
+      if ((x - cx) ** 2 + (y - cy) ** 2 > r * r + 1) continue;
+      const w = row(y); if (w.cells[x] <= 0) continue;
+      w.cells[x] -= d;
+      if (w.cells[x] <= 0) {
+        if (bits.length < 90 && rnd(x + spin | 0, y) > .72) bits.push({ x: x * CELL, y: (y - cam) * CELL, u: (rnd(x, spin | 0) - .5) * 3, v: -1.5 - rnd(y, x) * 2, t: 34, k: -1 });
+        w.things = w.things.filter(([tx, k]) => { if (tx !== x) return true; gold += [2, 9, 6][k]; if (bits.length < 120) bits.push({ x: x * CELL, y: (y - cam) * CELL, u: 0, v: 0, t: 46, k }); return false; });
+      }
+    }
+  };
+  const step = () => {                                   // one 60th of a second
+    spin++; let front = first; const top = Math.max(first, Math.floor(cam));
+    for (front = top; front < top + high; front++) { let n = 0; const c = row(front).cells; for (let x = 0; x < cols; x++) if (c[x] > 0) n++; if (n > 5) break; if (n) { c.fill(0); } }
+    const goal = front - GAP; if (goal > cam) cam += Math.min(.16, (goal - cam) * .05);
+    while (first < cam - 4) { rows.shift(); first++; }
+    sweep += dir * .0045; if (sweep > 1 || sweep < 0) { dir = -dir; sweep = Math.max(0, Math.min(1, sweep)); }
+    shipX += ((aim ? .5 + (aim.x / W - .5) * .6 : .12 + sweep * .76) - shipX) * .04;
+    const sx = shipX * W; let tx, ty;
+    if (aim) { tx = aim.x; ty = Math.max(SHIP + 30, aim.y); }
+    else { const c = Math.min(cols - 1, Math.floor(sweep * cols)); let y = top; while (y < top + high - 1 && !solid(c, y)) y++; tx = (c + .5) * CELL; ty = (y - cam + .5) * CELL; }
+    const a = Math.atan2(ty - SHIP, tx - sx), dx = Math.cos(a) * 4, dy = Math.sin(a) * 4;
+    let x = sx + dx * 6, y = SHIP + dy * 6, n = 0; hit = null;
+    while (n++ < 400 && x >= 0 && x < W && y < H) { if (solid(Math.floor(x / CELL), Math.floor(y / CELL + cam))) { hit = true; break; } x += dx; y += dy; }
+    beam = [a, x, y];
+    if (hit) dig(Math.floor(x / CELL), Math.floor(y / CELL + cam), 3, .3 * (1 + power / 100));
+    for (let i = 0; i < 2; i++) if (spin % 14 === i * 7) {             // two drones pick at the ground beside the beam
+      const c = Math.floor(rnd(spin, i) * cols); let r = top; while (r < top + high - 2 && !solid(c, r)) r++; dig(c, r, 2, .8); shots[i] = [c * CELL, (r - cam) * CELL, 7];
+    }
+    shots.forEach(s => s[2]--);
+    bits = bits.filter(b => { b.t--; if (b.k < 0) { b.x += b.u; b.y += b.v; b.v += .16; } else { b.x += (sx - b.x) * .09; b.y += (SHIP - b.y) * .09; } return b.t > 0; });
+  };
+  let beam = [Math.PI / 2, 0, 0]; const shots = [[0, 0, 0], [0, 0, 0]];
+  const TINT = [['#ffb400', '#ffe08a', '#b86a00'], ['#4fd8ff', '#e6fbff', '#0a7fb8'], ['#ff5a48', '#ffd0c4', '#a81c18']];
+  const gem = (x, y, k, s) => { const [m, l, d] = TINT[k]; g.fillStyle = d; g.fillRect(x - s, y - s, s * 2, s * 2); g.fillStyle = m; g.fillRect(x - s, y - s * 1.4, s * 2 - 2, s * 2); g.fillStyle = l; g.fillRect(x - s + 2, y - s, s * .7, s * .8); };
+  const draw = () => {
+    if (!img) return;
+    const y0 = Math.floor(cam), px = img.data; g.fillStyle = '#0d0a10'; g.fillRect(0, 0, W, H);
+    for (let j = 0; j < high; j++) {
+      const y = y0 + j, z = Math.max(0, y) / 120, a = SKIN[Math.floor(z) % 4], b = SKIN[(Math.floor(z) + 1) % 4], m = Math.max(0, Math.min(1, (z % 1 - .8) * 5));
+      for (let x = 0; x < cols; x++) {
+        const i = (j * cols + x) * 4; if (!solid(x, y)) { px[i + 3] = 0; continue; }
+        let near = 0; for (let r = 1; r < 4 && !near; r++) if (y - r >= first && (!solid(x, y - r) || (x >= r && !solid(x - r, y)) || (x + r < cols && !solid(x + r, y)) || !solid(x, y + r))) near = 4 - r;
+        const e = [0, .22, .5, 1][near], n = .8 + rnd(x, y) * .3;
+        for (let c = 0; c < 3; c++) { const A = a[c] * (1 - m) + b[c] * m, B = a[c + 3] * (1 - m) + b[c + 3] * m; px[i + c] = (B + (A - B) * e) * n; }
+        px[i + 3] = 255;
+      }
+    }
+    rg.putImageData(img, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(rock, 0, (y0 - cam) * CELL, cols * CELL, high * CELL);
+    for (let j = 0; j < high; j++) if (y0 + j >= first) for (const [x, k] of row(y0 + j).things) gem((x + .5) * CELL, (y0 + j - cam + .5) * CELL, k, k ? 6 : 5);
+    const sx = shipX * W, [a, bx, by] = beam;
+    g.lineCap = 'round'; for (const [w, c] of [[13, '#ffb40030'], [6, '#ffc86c90'], [2.5, '#fff']]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.moveTo(sx, SHIP); g.lineTo(bx, by); g.stroke(); }
+    if (hit) { g.fillStyle = '#fff4d0'; g.beginPath(); g.arc(bx, by, 7 + spin % 4, 0, 7); g.fill(); }
+    [[-34, 0], [34, 1]].forEach(([o, i]) => { const x = sx + o, y = SHIP - 8 + Math.sin(spin / 16 + i * 3) * 4; if (shots[i][2] > 0) { g.lineWidth = 2; g.strokeStyle = '#c9f27b'; g.beginPath(); g.moveTo(x, y); g.lineTo(shots[i][0], shots[i][1]); g.stroke(); } g.fillStyle = '#c9f27b'; g.fillRect(x - 4, y - 4, 8, 8); });
+    bits.forEach(b => { if (b.k < 0) { g.fillStyle = '#ffb99a'; g.fillRect(b.x, b.y, 5, 5); } else gem(b.x, b.y, b.k, 5); });
+    g.save(); g.translate(sx, SHIP); g.rotate(a - Math.PI / 2);
+    const part = (c, d) => { g.fillStyle = c; g.fill(new Path2D(d)); };
+    part('#e4593b', 'M-14-14l-9-9v20l9 7zM14-14l9-9V-3l-9 7z'); part('#3a2430', 'M-10-24h20l6 8V8h-32v-24z'); part('#fdf1dc', 'M-9-21H9l4 6V0h-26v-15z'); part('#e4593b', 'M-13 0h26v5h-26z');
+    part('#3a2430', 'M-7-16H7V-3H-7z'); part('#ffb400', 'M-5-14H5v9H-5z'); part('#fff', 'M-5-14h4v4h-4z'); part('#3a2430', 'M-13 8h26L0 36z'); part('#d9d2de', 'M-9 10H9L0 31z'); part('#7a7088', 'M-8 13L7 10l1 3-13 4zM-5 20l10-4-1 4-7 3z'); g.restore();
+    say();
+  };
+  const say = () => {
+    const m = Math.floor(metres()), now = m + '|' + gold + '|' + power; if (now === told) return; told = now;
+    $('#d-depth').textContent = m.toLocaleString('en') + ' m'; $('#d-gold').textContent = gold.toLocaleString('en'); $('#d-power').textContent = '+' + +power.toFixed(1) + '%';
+    let i = DEEP.findLastIndex(d => m >= d); const k = i > 3 ? 4 : i + (m - DEEP[i]) / (DEEP[i + 1] - DEEP[i]);
+    $('#deep').style.setProperty('--at', k / 4); $$('#deep li').forEach((l, n) => l.classList.toggle('on', n <= i));
+  };
+  const loop = t => {
+    if (!seen || still()) { going = false; return; }
+    left = Math.min(50, left + (t - was) * 1); was = t;
+    while (left >= 16.6) { left -= 16.6; for (let i = 0; i < speed; i++) step(); }
+    draw(); requestAnimationFrame(loop);
+  };
+  const start = () => { if (still()) $('#d-say').textContent = 'Motion is off, so the ship is waiting.'; else if ($('#d-say').textContent.startsWith('Motion')) $('#d-say').textContent = 'Move over the rock to aim.';
+    if (!going && seen && !still()) { going = true; was = performance.now(); requestAnimationFrame(loop); } };
+  const point = e => { const b = cv.getBoundingClientRect(); aim = { x: e.clientX - b.x, y: e.clientY - b.y }; };
+  cv.addEventListener('pointermove', point); cv.addEventListener('pointerdown', point);
+  ['pointerleave', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { aim = null; }));
+  $('#d-speed').onclick = e => { speed = speed % 3 + 1; e.currentTarget.textContent = 'Speed ×' + speed; };
+  $('#d-end').onclick = () => {
+    const m = Math.floor(metres()), b = boost(m); power += b; fresh(); draw();
+    $('#d-say').textContent = b ? `You reached ${m} m and keep +${b}% power.` : `You reached ${m} m. Power starts at 100 m.`;
+  };
+  const digObs = new IntersectionObserver(([e]) => { seen = e.isIntersecting; start(); }); digObs.observe(cv);
+  const digSize = new ResizeObserver(size); digSize.observe(cv.parentElement);
+  $('#pause').addEventListener('click', start);
 }
 }
