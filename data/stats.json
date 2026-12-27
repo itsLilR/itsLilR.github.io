@@ -27,9 +27,9 @@
   },
   {
    "id": "releases",
-   "value": 161,
+   "value": 162,
    "by_project": {
-    "kansho": 36,
+    "kansho": 37,
     "routines": 46,
     "tracker-recs": 15,
     "underfall": 64
