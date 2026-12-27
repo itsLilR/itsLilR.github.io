@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T03:51:12Z",
+ "generated_at": "2026-12-27T04:01:44Z",
  "figures": [
   {
    "id": "first_review_pass",
@@ -47,22 +47,22 @@
   },
   {
    "id": "ai_commits",
-   "value": "471 of 472",
+   "value": "473 of 474",
    "by_project": {
     "kansho": 213,
     "routines": 167,
-    "tracker-recs": 18,
-    "underfall": 73
+    "tracker-recs": 19,
+    "underfall": 74
    }
   },
   {
    "id": "code_lines",
-   "value": 45220,
+   "value": 45252,
    "by_project": {
     "kansho": 18437,
     "routines": 16246,
     "tracker-recs": 3865,
-    "underfall": 6672
+    "underfall": 6704
    }
   },
   {
