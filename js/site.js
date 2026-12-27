@@ -52,10 +52,10 @@ addEventListener('resize', lay);
 const layObs = new ResizeObserver(lay); layObs.observe($('main')); layObs.observe($('footer'));
 /* ---- The ticket machine: the dial chooses a line on the map, the button prints a ticket showing how that app was made ---- */
 const jobs = [
-  { id: 'kansho', name: 'Kanshō', line: 'Browser and player', slip: ['One library for anime, TV shows and movies', 'Require\u00adments approved before the first app change', '36 versions released', '271 test cases written', 'Version 2.0.1 waits for my phone test'] },
-  { id: 'routines', name: 'Routines', line: 'Phone automation', slip: ['A phone that follows plain sentences', '13 tasks, each with its own brief', '45 versions released', '9 of 13 tasks sent back by the first review', 'Tried on my own phone'] },
-  { id: 'tracker-recs', name: 'Tracker Recs', line: 'What to read next', slip: ['Ask two trackers, get one list', 'Two editions, one for manga and one for anime', '10 versions released', '69 test cases written', 'Checked every week against the apps'] },
-  { id: 'underfall', name: 'Underfall', line: 'Endless digging', slip: ['A digging game with no last level', 'A browser version first, to get the feel right', 'An Android app, version 0.13', 'Speed fixed, from 40 to 60 frames a second', 'Tried on my own phone'] },
+  { id: 'kansho', name: 'Kanshō', line: 'Browser and player', slip: ['One library for anime, TV shows and movies', 'Require\u00adments approved before the first app change', '36 versions released', '278 test cases written', 'Version 2.0.1 waits for my phone test'] },
+  { id: 'routines', name: 'Routines', line: 'Phone automation', slip: ['A phone that follows plain sentences', '13 tasks, each with its own brief', '46 versions released', '9 of 13 tasks sent back by the first review', 'Tried on my own phone'] },
+  { id: 'tracker-recs', name: 'Tracker Recs', line: 'What to read next', slip: ['Ask two trackers, get one list', 'Two editions, one for manga and one for anime', '13 versions released', '76 test cases written', 'Checked every week against the apps'] },
+  { id: 'underfall', name: 'Underfall', line: 'Endless digging', slip: ['A digging game with no last level', 'A browser version first, to get the feel right', 'Rebuilt in the Godot game engine as version 2', '49 versions released', 'Tried on my own phone'] },
 ];
 const dial = $('#dial'), slip = $('#slip'), leds = $$('#leds li'); let job = 0, printNo = 0;
 const turn = i => {
@@ -289,9 +289,9 @@ fetch('data/reviews.json').then(r => r.json()).then(({ tasks }) => {
 /* ---- Underfall: a small, simplified version of the digging. The ship digs by itself; the pointer only aims. ---- */
 {
   const cv = $('#shaft'), g = cv.getContext('2d'), rock = document.createElement('canvas'), rg = rock.getContext('2d');
-  const CELL = 8, SHIP = 54, GAP = 9, DEEP = [0, 100, 300, 500, 1000];
+  const CELL = 8, SHIP = 54, GAP = 9, DEEP = [0, 500, 1000, 1500, 2000, 2500], PACE = [1, 1.5, 2];
   const SKIN = [[255, 122, 84, 74, 30, 36], [120, 150, 255, 36, 42, 92], [84, 255, 196, 26, 66, 56], [222, 130, 255, 66, 32, 88]];   // edge and body colour, a new one every 60 m
-  let W = 0, H = 0, cols = 0, high = 0, img, rows = [], first = 0, cam = 0, seed = 7, gold = 0, power = 0, speed = 1, shipX = .5, sweep = 0, dir = 1, aim = null, bits = [], spin = 0, seen = false, going = false, was = 0, left = 0, hit = null, told = '';
+  let W = 0, H = 0, cols = 0, high = 0, img, rows = [], first = 0, cam = 0, seed = 7, gold = 0, speed = 1, shipX = .5, sweep = 0, dir = 1, aim = null, bits = [], spin = 0, seen = false, going = false, was = 0, left = 0, hit = null, told = '';
   const rnd = (x, y) => { let h = Math.imul(x + 91, 374761393) + Math.imul(y + 17, 668265263) + Math.imul(seed, 974634533); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
   const soft = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), u = x - X, v = y - Y, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (rnd(X, Y) * (1 - a) + rnd(X + 1, Y) * a) * (1 - b) + (rnd(X, Y + 1) * (1 - a) + rnd(X + 1, Y + 1) * a) * b; };
   const make = y => {                                    // one row of ground: rock with caves, and what is buried in it
@@ -309,7 +309,6 @@ fetch('data/reviews.json').then(r => r.json()).then(({ tasks }) => {
   const row = y => { while (first + rows.length <= y) rows.push(make(first + rows.length)); return rows[y - first]; };
   const solid = (x, y) => y >= first && x >= 0 && x < cols && row(y).cells[x] > 0;
   const metres = () => Math.max(0, (cam + GAP) * .5);
-  const boost = m => m < 100 ? 0 : Math.floor(1.5 * (m / 100) ** 1.8) / 10;      // the rule from the game
   const fresh = () => { rows = []; first = 0; cam = -GAP; bits = []; seed = seed * 31 % 9973 + 1; };
   const size = () => {
     const b = cv.getBoundingClientRect(), k = Math.min(1.5, devicePixelRatio || 1); if (!b.width) return;
@@ -343,7 +342,7 @@ fetch('data/reviews.json').then(r => r.json()).then(({ tasks }) => {
     let x = sx + dx * 6, y = SHIP + dy * 6, n = 0; hit = null;
     while (n++ < 400 && x >= 0 && x < W && y < H) { if (solid(Math.floor(x / CELL), Math.floor(y / CELL + cam))) { hit = true; break; } x += dx; y += dy; }
     beam = [a, x, y];
-    if (hit) dig(Math.floor(x / CELL), Math.floor(y / CELL + cam), 3, .3 * (1 + power / 100));
+    if (hit) dig(Math.floor(x / CELL), Math.floor(y / CELL + cam), 3, .3);
     for (let i = 0; i < 2; i++) if (spin % 14 === i * 7) {             // two drones pick at the ground beside the beam
       const c = Math.floor(rnd(spin, i) * cols); let r = top; while (r < top + high - 2 && !solid(c, r)) r++; dig(c, r, 2, .8); shots[i] = [c * CELL, (r - cam) * CELL, 7];
     }
@@ -380,15 +379,15 @@ fetch('data/reviews.json').then(r => r.json()).then(({ tasks }) => {
     say();
   };
   const say = () => {
-    const m = Math.floor(metres()), now = m + '|' + gold + '|' + power; if (now === told) return; told = now;
-    $('#d-depth').textContent = m.toLocaleString('en') + ' m'; $('#d-gold').textContent = gold.toLocaleString('en'); $('#d-power').textContent = '+' + +power.toFixed(1) + '%';
-    let i = DEEP.findLastIndex(d => m >= d); const k = i > 3 ? 4 : i + (m - DEEP[i]) / (DEEP[i + 1] - DEEP[i]);
-    $('#deep').style.setProperty('--at', k / 4); $$('#deep li').forEach((l, n) => l.classList.toggle('on', n <= i));
+    const m = Math.floor(metres()), now = m + '|' + gold; if (now === told) return; told = now;
+    $('#d-depth').textContent = m.toLocaleString('en') + ' m'; $('#d-gold').textContent = gold.toLocaleString('en'); $('#d-boss').textContent = (500 - m % 500) + ' m';
+    let i = DEEP.findLastIndex(d => m >= d); const k = i > 4 ? 5 : i + (m - DEEP[i]) / (DEEP[i + 1] - DEEP[i]);
+    $('#deep').style.setProperty('--at', k / 5); $$('#deep li').forEach((l, n) => l.classList.toggle('on', n <= i));
   };
   const loop = t => {
     if (!seen || still()) { going = false; return; }
-    left = Math.min(50, left + (t - was) * 1); was = t;
-    while (left >= 16.6) { left -= 16.6; for (let i = 0; i < speed; i++) step(); }
+    left = Math.min(50, left + t - was); was = t;
+    while (left >= 16.6 / speed) { left -= 16.6 / speed; step(); }
     draw(); requestAnimationFrame(loop);
   };
   const start = () => { if (still()) $('#d-say').textContent = 'Motion is off, so the ship is waiting.'; else if ($('#d-say').textContent.startsWith('Motion')) $('#d-say').textContent = 'Move over the rock to aim.';
@@ -396,10 +395,10 @@ fetch('data/reviews.json').then(r => r.json()).then(({ tasks }) => {
   const point = e => { const b = cv.getBoundingClientRect(); aim = { x: e.clientX - b.x, y: e.clientY - b.y }; };
   cv.addEventListener('pointermove', point); cv.addEventListener('pointerdown', point);
   ['pointerleave', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { aim = null; }));
-  $('#d-speed').onclick = e => { speed = speed % 3 + 1; e.currentTarget.textContent = 'Speed ×' + speed; };
+  $('#d-speed').onclick = e => { speed = PACE[(PACE.indexOf(speed) + 1) % 3]; e.currentTarget.textContent = 'Speed ×' + speed; };
   $('#d-end').onclick = () => {
-    const m = Math.floor(metres()), b = boost(m); power += b; fresh(); draw();
-    $('#d-say').textContent = b ? `You reached ${m} m and keep +${b}% power.` : `You reached ${m} m. Power starts at 100 m.`;
+    const m = Math.floor(metres()); fresh(); draw();
+    $('#d-say').textContent = `You reached ${m} m. The next dive has started.`;
   };
   const digObs = new IntersectionObserver(([e]) => { seen = e.isIntersecting; start(); }); digObs.observe(cv);
   const digSize = new ResizeObserver(size); digSize.observe(cv.parentElement);

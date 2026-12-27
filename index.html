@@ -116,11 +116,11 @@
       </div>
     </div>
     <div class="cols">
-      <div><h3>What I added to Anikku</h3><p>Website sources, the browser, TMDB details, ratings, collections, profiles, safer migration, a sleep timer and a new look. The base app and its player come from the open source projects credited below.</p></div>
+      <div><h3>What I added to Anikku</h3><p>Website sources, the browser, TMDB details, ratings, collections, profiles, safer migration, a sleep timer and a new look. It also finds missing subtitles online and matches them to the sound. The base app and its player come from the open source projects credited below.</p></div>
       <div><h3>The hard part</h3><p>Every website is built differently. Kanshō first looks for the pattern by itself. When it can't find one, two taps teach it, and it can also learn while I browse, with an undo.</p></div>
       <div><h3>What it is not</h3><p>Kanshō is just a browser and a player, made for personal use. It is not a streaming service. It ships with no websites, no extensions and no content, and it never bypasses DRM, subscriptions or region locks.</p></div>
     </div>
-    <a class="go" href="https://github.com/itsLilR/Kansho">Kanshō on GitHub</a>
+    <a class="go" href="https://github.com/itsLilR/Kansho">Kanshō on GitHub</a><p class="ver">Version 1.8.0, 22 December 2026. Version 1.9.0 is in testing.</p>
   </div>
 </section>
 
@@ -139,7 +139,8 @@
         <h3>Modes put things back</h3><p>Sleep mode goes silent and dims the screen. Switch it off and every setting it touched returns to what it was.</p>
         <h3>The log explains itself</h3><p>When an automation doesn't run, the log says which condition stopped it.</p>
         <h3>Sunrise works offline</h3><p>Sun times are worked out on the phone, without the internet, and move with the seasons.</p>
-        <a class="go" href="https://github.com/itsLilR/routines">Routines on GitHub</a>
+        <h3>Every drink counts</h3><p>The water streak goes up with the first drink of the day, whatever the size.</p>
+        <a class="go" href="https://github.com/itsLilR/routines">Routines on GitHub</a><p class="ver">Version 2.0.2, 24 December 2026.</p>
       </div>
     </div>
     <p class="fine">Screens are replicas with sample data, rendered from the app's real layouts. They are not device screenshots.</p>
@@ -158,9 +159,9 @@
       <div class="src b"><h3><svg viewBox="0 0 40 38" aria-hidden="true"><path fill="#FFC857" stroke="#1F2A44" stroke-width="2" d="M20 2l5.500 11.500 12.500 2-9 8.500 2 12.500-11-6-11 6 2-12.500-9-8.500 12.500-2z"/></svg>AniList</h3><ol></ol></div>
     </div>
     <div class="cols">
-      <div><h3>It only recommends</h3><p>There is nothing to read or watch inside it. It shows titles, and you look for them in the sources you already use.</p></div>
+      <div><h3>It only recommends</h3><p>There is nothing to read or watch inside it. It shows titles, and you look for them in the sources you already use. Reading progress moves along, matched by chapter number.</p></div>
       <div><h3>It watches for breakage</h3><p>A weekly check confirms that the apps still accept the extension, so there is time to adapt before an update breaks it.</p></div>
-      <div><h3>It comes in two editions</h3><p>One for manga, and one for anime apps such as Kanshō. The titles above are invented samples.</p><a class="go" href="https://github.com/itsLilR/tracker-recs">Tracker Recs on GitHub</a></div>
+      <div><h3>It comes in two editions</h3><p>One for manga, and one for anime apps such as Kanshō. The titles above are invented samples.</p><a class="go" href="https://github.com/itsLilR/tracker-recs">Tracker Recs on GitHub</a><p class="ver">Version 1.6.13, 25 December 2026.</p></div>
     </div>
   </div>
 </section>
@@ -178,21 +179,21 @@
           <dl>
             <div><dt>Depth</dt><dd id="d-depth">0 m</dd></div>
             <div><dt>Gold</dt><dd id="d-gold">0</dd></div>
-            <div><dt>Dive power</dt><dd id="d-power">+0%</dd></div>
+            <div><dt>Next boss</dt><dd id="d-boss">500 m</dd></div>
           </dl>
           <div class="acts"><button id="d-speed" type="button" aria-label="Game speed">Speed ×1</button><button id="d-end" type="button">End dive</button></div>
           <p id="d-say" aria-live="polite">Move over the rock to aim.</p>
         </div>
-        <ol class="deep" id="deep" aria-label="Permanent dive power for ending a dive at each depth">
-          <li><b>0 m</b><span>Start</span></li><li><b>100 m</b><span>+0.1%</span></li><li><b>300 m</b><span>+1%</span></li><li><b>500 m</b><span>+2.7%</span></li><li><b>1,000 m</b><span>+9.4%</span></li>
+        <ol class="deep" id="deep" aria-label="The five bosses, one every 500 metres">
+          <li><b>0 m</b><span>Start</span></li><li><b>500 m</b><span>Shellback</span></li><li><b>1,000 m</b><span>Fang wyrm</span></li><li><b>1,500 m</b><span>Stone titan</span></li><li><b>2,000 m</b><span>Gloom moth</span></li><li><b>2,500 m</b><span>Abyss jelly</span></li>
         </ol>
       </div>
-      <figcaption>The digging, a simplified replica you can play. The line shows the permanent power you keep for ending a dive at each depth, from version 0.12.0.</figcaption>
+      <figcaption>The digging, a simplified replica you can play. In the real game a boss waits every 500 m, and the line shows the five you meet in turn.</figcaption>
     </figure>
     <div class="cols">
-      <div><h3>A reason to come back</h3><p>It has a skill tree, gear, achievements and rewards for the time I was away. Ending a dive starts me at the top again, but a small boost stays for good.</p></div>
-      <div><h3>The feel came first</h3><p>I played it in the browser before there was an app. My feedback made the digging smoother and the progress slower, and dragging now only aims the beam.</p></div>
-      <div><h3>Fast on my phone</h3><p>It opens in under half a second. It ran at about 40 frames a second until the cause was found, and then held 60. It has no ads, and there is no download yet because I am still building it.</p></div>
+      <div><h3>A reason to come back</h3><p>It has four weapons, five bosses, a skill tree, gear, achievements and rewards for the time I was away. Ending a dive starts a new one, but a small boost stays for good.</p></div>
+      <div><h3>The feel came first</h3><p>I played it in the browser before there was an app. My feedback made the digging smoother and the progress slower. Then it was rebuilt in the Godot game engine as Underfall 2.</p></div>
+      <div><h3>Ready to download</h3><p>It runs on Android 7 and newer, with no ads and no accounts. New versions arrive inside the app, which checks their signature first.</p><a class="go" href="https://github.com/itsLilR/Underfall">Underfall on GitHub</a><p class="ver">Version 2.10.2, 27 December 2026.</p></div>
     </div>
   </div>
 </section>
@@ -206,10 +207,10 @@
     <div class="line"><ol class="steps">
       <li><h3>Agree the requirements first</h3><p>I approved a written list of requirements before Kanshō's first app change. Later, a review compared the code with that list. It found that moving many shows at once accepted every match, although I had asked to confirm each one. That was fixed in the same milestone.</p><a href="https://github.com/itsLilR/Kansho/blob/kansho/docs/M4-gap-review.md">See the gap review</a></li>
       <li><h3>Put the work in order</h3><p>New ideas go on one ranked list, not straight into the code. On the first evening, that list was reordered as I tried the app and reported what felt wrong.</p><a href="https://github.com/itsLilR/Kansho/blob/ea7be1dc0/docs/TODO.md">See the ranked list</a></li>
-      <li><h3>Split the work so it can run side by side</h3><p>Separate jobs get separate sessions, each on its own branch. Kanshō has 51 of these branches, and all of them have been merged.</p><a href="https://github.com/itsLilR/Kansho/branches/all">See the branches</a></li>
+      <li><h3>Split the work so it can run side by side</h3><p>Separate jobs get separate sessions, each on its own branch. Kanshō has 52 of these branches, and all of them have been merged.</p><a href="https://github.com/itsLilR/Kansho/branches/all">See the branches</a></li>
       <li><h3>Give every open question a default</h3><p>I asked for the questions that needed me to be collected in one place. Each has a default, so work carries on if I am away. For example, if a site's layout can't be detected, the app says so and opens the page in the browser.</p><a href="https://github.com/itsLilR/Kansho/blob/kansho/docs/user-inputs.md">See the questions</a></li>
       <li><h3>Never let the builder mark its own work</h3><p>In Routines, one Claude session builds a task and a fresh one reviews it. The first review sent back 9 of 13 tasks. One review found that the release script could publish an app signed with the wrong key, and a guard was added. This follows the open-source Superpowers workflow.</p><p>The reviewer is told to treat the builder's report as unproven and check every claim against the code itself.</p></li>
-      <li><h3>Schedule checks, and let them do nothing</h3><p>Scheduled runs look for finished work and write a short report. There are 11 reports so far. Several chose not to publish because another session was still working. Version 2.0.1 is still waiting for my own test on the phone.</p><a href="https://github.com/itsLilR/Kansho/blob/kansho/docs/overnight-status.md">See the reports</a></li>
+      <li><h3>Schedule checks, and let them do nothing</h3><p>Scheduled runs look for finished work and write a short report. There are 13 reports so far. Several chose not to publish because another session was still working. Version 2.0.1 is still waiting for my own test on the phone.</p><a href="https://github.com/itsLilR/Kansho/blob/kansho/docs/overnight-status.md">See the reports</a></li>
     </ol><svg id="stepline" aria-hidden="true"><path id="track"/><path id="done"/></svg><svg id="steptrain" viewBox="-28 -18 56 36" aria-hidden="true"><rect x="-23" y="-13" width="46" height="26" rx="6"/><path style="fill:#111;stroke:none" d="M-15-6h8V6h-8zM-3-6h8V6h-8zM9-6h7V6H9z"/></svg></div>
     <div class="tech">
       <h3 class="big">Prompt techniques I rely on</h3>
@@ -240,14 +241,14 @@
       <details><summary>Show as a table</summary><table id="tbl"></table></details>
     </figure>
     <dl class="kpi" id="kpi">
-      <div class="lead"><dt>lines of code written across the four projects</dt><dd data-c="code_lines">38,638</dd><p>18,190 Kanshō, 16,265 Routines, 3,798 Tracker Recs, 385 Underfall. Claude wrote them and I directed the work. Tests are included. Blank lines and the code Kanshō is built on are not.</p></div>
-      <div class="lead"><dt>working days saved, as an estimate</dt><dd data-c="time_saved">140</dd><p>By hand, the first three projects would take about 153 days at 250 lines a day. That pace is my assumption, twice the top of <a href="https://successfulsoftware.net/2017/02/10/how-much-code-can-a-coder-code/">Steve McConnell’s range for small projects</a>. With Claude they took about 84 hours, judging by when changes were saved. Claude can write longer code than a person would, so the real saving may be smaller.</p></div>
-      <div><dt>automated test cases written</dt><dd data-c="test_cases">730</dd><p>385 Routines, 271 Kanshō, 74 Tracker Recs. This counts tests that exist, not coverage.</p></div>
-      <div><dt>versions released</dt><dd data-c="releases">93</dd><p>45 Routines, 36 Kanshō, 12 Tracker Recs. Many are small fixes.</p></div>
+      <div class="lead"><dt>lines of code written across the four projects</dt><dd data-c="code_lines">45,220</dd><p>18,437 Kanshō, 16,246 Routines, 3,865 Tracker Recs, 6,672 Underfall. Claude wrote them and I directed the work. Tests are included. Blank lines and the code Kanshō is built on are not.</p></div>
+      <div class="lead"><dt>working days saved, as an estimate</dt><dd data-c="time_saved">140</dd><p>By hand, the first three projects would take about 154 days at 250 lines a day. That pace is my assumption, twice the top of <a href="https://successfulsoftware.net/2017/02/10/how-much-code-can-a-coder-code/">Steve McConnell’s range for small projects</a>. With Claude they took about 91 hours, judging by when changes were saved. Claude can write longer code than a person would, so the real saving may be smaller.</p></div>
+      <div><dt>automated test cases written</dt><dd data-c="test_cases">740</dd><p>386 Routines, 278 Kanshō, 76 Tracker Recs. This counts tests that exist, not coverage.</p></div>
+      <div><dt>versions released</dt><dd data-c="releases">144</dd><p>46 Routines, 36 Kanshō, 13 Tracker Recs, 49 Underfall. Many are small fixes.</p></div>
       <div><dt>from first commit to first release</dt><dd>4 h 6 min</dd><p>Routines, built from nothing, on 13 December 2026</p></div>
-      <div><dt>commits made with Claude</dt><dd data-c="ai_commits">392 of 393</dd><p>Not counting merges, or anything in Kanshō from before I started</p></div>
+      <div><dt>commits made with Claude</dt><dd data-c="ai_commits">471 of 472</dd><p>Not counting merges, or anything in Kanshō from before I started</p></div>
     </dl>
-    <p class="fine">Counted from the code on GitHub on <span id="asof">24 December 2026</span>. Underfall is counted in the lines of code only, from its game file and without the Android part around it.</p>
+    <p class="fine">Counted from the code on GitHub on <span id="asof">27 December 2026</span>. Underfall is left out of the days saved, because its first day of work is not on GitHub.</p>
   </div>
 </section>
 </main>
