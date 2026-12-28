@@ -52,10 +52,10 @@ addEventListener('resize', lay);
 const layObs = new ResizeObserver(lay); layObs.observe($('main')); layObs.observe($('footer'));
 /* ---- The ticket machine: the dial chooses a line on the map, the button prints a ticket showing how that app was made ---- */
 const jobs = [
-  { id: 'kansho', name: 'Kanshō', line: 'Browser and player', slip: ['One library for anime, TV shows and movies', 'Require\u00adments approved before the first app change', '36 versions released', '278 test cases written', 'Version 2.0.1 waits for my phone test'] },
-  { id: 'routines', name: 'Routines', line: 'Phone automation', slip: ['A phone that follows plain sentences', '13 tasks, each with its own brief', '46 versions released', '9 of 13 tasks sent back by the first review', 'Tried on my own phone'] },
-  { id: 'tracker-recs', name: 'Tracker Recs', line: 'What to read next', slip: ['Ask two trackers, get one list', 'Two editions, one for manga and one for anime', '15 versions released', '85 test cases written', 'Checked every week against the apps'] },
-  { id: 'underfall', name: 'Underfall', line: 'Endless digging', slip: ['A digging game with no last level', 'A browser version first, to get the feel right', 'Rebuilt in the Godot game engine as version 2', '64 versions released', 'Tried on my own phone'] },
+  { id: 'kansho', name: 'Kanshō', line: 'Browser and player', slip: ['One library for anime, TV shows and movies', 'Require\u00adments approved before the first app change', '38 versions released', '293 test cases written', 'Version 2.0.1 waits for my phone test'] },
+  { id: 'routines', name: 'Routines', line: 'Phone automation', slip: ['A phone that follows plain sentences', '13 tasks, each with its own brief', '48 versions released', '9 of 13 tasks sent back by the first review', 'Tried on my own phone'] },
+  { id: 'tracker-recs', name: 'Tracker Recs', line: 'What to read next', slip: ['Ask two trackers, get one list', 'Two editions, one for manga and one for anime', '16 versions released', '88 test cases written', 'Checked every week against the apps'] },
+  { id: 'underfall', name: 'Underfall', line: 'Endless digging', slip: ['A digging game with no last level', 'A browser version first, to get the feel right', 'Rebuilt in the Godot game engine as version 2', '74 versions released', 'Tried on my own phone'] },
 ];
 const dial = $('#dial'), slip = $('#slip'), leds = $$('#leds li'); let job = 0, printNo = 0;
 const turn = i => {

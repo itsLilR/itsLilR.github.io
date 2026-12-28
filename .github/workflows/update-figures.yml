@@ -1,0 +1,37 @@
+name: Update versions and figures
+
+# Looks for a new release of any project. When there is one, it recounts everything and updates the site.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/scripts/update_site.py", ".github/workflows/update-figures.yml"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-figures
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/update_site.py
+      - name: Save and publish
+        run: |
+          if git diff --quiet; then echo "Nothing to update."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update versions and figures after a release"
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
+          # A push made by a workflow does not publish the site by itself, so ask for it.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
