@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T14:45:25Z",
+ "generated_at": "2026-12-28T14:46:37Z",
  "figures": [
   {
    "id": "first_review_pass",
@@ -73,7 +73,7 @@
  ],
  "releases_seen": {
   "kansho": "v1.10.2",
-  "routines": "v2.1.0",
+  "routines": "v2.2.0",
   "tracker-recs": "4c05d14ebb32307094b507eaf551f81a46d530cd",
   "underfall": "v2.21"
  }
