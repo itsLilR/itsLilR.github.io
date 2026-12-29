@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T14:46:37Z",
+ "generated_at": "2026-12-29T07:41:31Z",
  "figures": [
   {
    "id": "first_review_pass",
@@ -17,22 +17,22 @@
   },
   {
    "id": "test_cases",
-   "value": 788,
+   "value": 820,
    "by_project": {
-    "kansho": 293,
+    "kansho": 319,
     "routines": 407,
-    "tracker-recs": 88,
+    "tracker-recs": 94,
     "underfall": 0
    }
   },
   {
    "id": "releases",
-   "value": 176,
+   "value": 183,
    "by_project": {
     "kansho": 38,
     "routines": 48,
-    "tracker-recs": 16,
-    "underfall": 74
+    "tracker-recs": 17,
+    "underfall": 80
    }
   },
   {
@@ -47,34 +47,34 @@
   },
   {
    "id": "ai_commits",
-   "value": "517 of 518",
+   "value": "535 of 536",
    "by_project": {
-    "kansho": 226,
+    "kansho": 227,
     "routines": 169,
-    "tracker-recs": 23,
-    "underfall": 99
+    "tracker-recs": 24,
+    "underfall": 115
    }
   },
   {
    "id": "written_lines",
-   "value": 56019,
+   "value": 57428,
    "by_project": {
-    "kansho": 21801,
+    "kansho": 21806,
     "routines": 19471,
-    "tracker-recs": 4620,
-    "underfall": 10127
+    "tracker-recs": 4703,
+    "underfall": 11448
    }
   },
   {
    "id": "time_saved",
-   "value": 140,
+   "value": 150,
    "by_project": {}
   }
  ],
  "releases_seen": {
   "kansho": "v1.10.2",
   "routines": "v2.2.0",
-  "tracker-recs": "4c05d14ebb32307094b507eaf551f81a46d530cd",
-  "underfall": "v2.21"
+  "tracker-recs": "26be7494c20dc881d67a4f2a792cc21693ce9c9e",
+  "underfall": "v2.27"
  }
 }
