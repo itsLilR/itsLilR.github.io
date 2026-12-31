@@ -289,7 +289,7 @@ fetch('data/reviews.json').then(r => r.json()).then(({ tasks }) => {
 /* ---- Underfall: a small, simplified version of the digging. The ship digs by itself; the pointer only aims. ---- */
 {
   const cv = $('#shaft'), g = cv.getContext('2d'), rock = document.createElement('canvas'), rg = rock.getContext('2d');
-  const CELL = 8, SHIP = 54, GAP = 9, DEEP = [0, 500, 1000, 1500, 2000, 2500], PACE = [1, 1.5, 2];
+  const CELL = 8, SHIP = 54, GAP = 9, DEEP = [0, 500, 1000, 1500, 2000, 2500, 3000], PACE = [1, 1.5, 2];
   const SKIN = [[255, 122, 84, 74, 30, 36], [120, 150, 255, 36, 42, 92], [84, 255, 196, 26, 66, 56], [222, 130, 255, 66, 32, 88]];   // edge and body colour, a new one every 60 m
   let W = 0, H = 0, cols = 0, high = 0, img, rows = [], first = 0, cam = 0, seed = 7, gold = 0, speed = 1, shipX = .5, sweep = 0, dir = 1, aim = null, bits = [], spin = 0, seen = false, going = false, was = 0, left = 0, hit = null, told = '';
   const rnd = (x, y) => { let h = Math.imul(x + 91, 374761393) + Math.imul(y + 17, 668265263) + Math.imul(seed, 974634533); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
@@ -381,8 +381,8 @@ fetch('data/reviews.json').then(r => r.json()).then(({ tasks }) => {
   const say = () => {
     const m = Math.floor(metres()), now = m + '|' + gold; if (now === told) return; told = now;
     $('#d-depth').textContent = m.toLocaleString('en') + ' m'; $('#d-gold').textContent = gold.toLocaleString('en'); $('#d-boss').textContent = (500 - m % 500) + ' m';
-    let i = DEEP.findLastIndex(d => m >= d); const k = i > 4 ? 5 : i + (m - DEEP[i]) / (DEEP[i + 1] - DEEP[i]);
-    $('#deep').style.setProperty('--at', k / 5); $$('#deep li').forEach((l, n) => l.classList.toggle('on', n <= i));
+    let i = DEEP.findLastIndex(d => m >= d); const k = i > 5 ? 6 : i + (m - DEEP[i]) / (DEEP[i + 1] - DEEP[i]);
+    $('#deep').style.setProperty('--at', k / 6); $$('#deep li').forEach((l, n) => l.classList.toggle('on', n <= i));
   };
   const loop = t => {
     if (!seen || still()) { going = false; return; }
